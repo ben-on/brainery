@@ -1,0 +1,197 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Logical Reasoning & Computational Thinking",
+      "objective": "Learn to understand a problem before trying to solve it.",
+      "skills": "Decomposition, abstraction and logical deduction",
+      "exercise": "Write instructions for navigating a maze without using code.",
+      "outcome": "Explain a step-by-step solution and identify its constraints.",
+      "topics": [
+        "Introduction to problem solving",
+        "Understanding problems and constraints",
+        "Logical reasoning and deduction",
+        "Mathematical puzzles",
+        "Pattern recognition",
+        "Decomposition",
+        "Abstraction",
+        "Algorithms without code",
+        "Pseudocode and flowcharts"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Programming Fundamentals with Python",
+      "objective": "Turn clear ideas into small, working programs.",
+      "skills": "Variables, control flow, functions and debugging",
+      "exercise": "Build a number-guessing game and explain how the loop ends.",
+      "outcome": "Write and debug a simple Python program independently.",
+      "topics": [
+        "Introduction to programming",
+        "Variables and data types",
+        "Input and output",
+        "Operators and expressions",
+        "Conditional statements",
+        "Loops",
+        "Functions",
+        "Debugging",
+        "Simple programming challenges"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Fundamental Problem-Solving Techniques",
+      "objective": "Explore systematically and learn from edge cases.",
+      "skills": "Brute force, enumeration, simulation and mathematical reasoning",
+      "exercise": "Find all two-digit numbers whose digits add to nine.",
+      "outcome": "Choose a basic strategy and test it against unusual inputs.",
+      "topics": [
+        "Understanding competitive programming problems",
+        "Brute force",
+        "Enumeration",
+        "Simulation",
+        "Case analysis",
+        "Edge cases",
+        "Mathematical reasoning",
+        "Divisibility and remainders",
+        "Digit manipulation",
+        "Basic counting"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Data Structures & Pattern-Based Problem Solving",
+      "objective": "Organize information to make patterns easier to see.",
+      "skills": "Strings, lists, dictionaries and grid reasoning",
+      "exercise": "Count letter frequencies and detect a palindrome.",
+      "outcome": "Select useful data structures for a small problem.",
+      "topics": [
+        "Strings",
+        "Lists and arrays",
+        "Iteration and indexing",
+        "Frequency counting",
+        "Dictionaries",
+        "Palindromes",
+        "Sequence problems",
+        "Two-dimensional grids",
+        "Basic data organization"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Algorithmic Thinking & Competitive Programming",
+      "objective": "Compare solutions and reason about efficiency.",
+      "skills": "Search, sorting, greedy intuition and time complexity",
+      "exercise": "Compare linear search on a small list and a much larger list.",
+      "outcome": "Explain why one approach uses less work than another.",
+      "topics": [
+        "Algorithm efficiency",
+        "Comparing solution approaches",
+        "Introduction to time complexity",
+        "Linear search",
+        "Sorting",
+        "Greedy intuition",
+        "Cumulative calculations",
+        "Recognizing algorithmic patterns",
+        "Competitive programming fundamentals",
+        "Timed problem-solving exercises"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "AI Literacy & Independent Problem Solving",
+      "objective": "Solve independently, collaborate thoughtfully and evaluate AI.",
+      "skills": "Critical AI literacy, explanation and solution review",
+      "exercise": "Find a flaw in an AI-generated solution, then present a correction.",
+      "outcome": "Present and defend a solution, including tests and limitations.",
+      "topics": [
+        "Artificial intelligence fundamentals",
+        "Responsible AI usage",
+        "Evaluating AI-generated answers",
+        "Independent problem solving",
+        "Collaborative challenges",
+        "Explaining algorithms",
+        "Reviewing solutions",
+        "Final competitions",
+        "Student presentations",
+        "Progress evaluation"
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "title": "The mislabeled baskets",
+      "category": "Logical reasoning",
+      "difficulty": "Stretch",
+      "statement": "Three baskets are labeled Apples, Oranges and Mixed. Every label is wrong. You may draw one fruit from one basket without looking inside. Which labeled basket should you choose to identify all three baskets?",
+      "hint": "Choose a basket that cannot contain what its label says.",
+      "answer": "Mixed",
+      "explanation": "The basket labeled Mixed cannot be mixed. Its one fruit identifies its entire contents. The remaining two baskets can then be identified because both labels are wrong.",
+      "options": [
+        "Apples",
+        "Oranges",
+        "Mixed"
+      ],
+      "published": true
+    },
+    {
+      "title": "A growing pattern",
+      "category": "Pattern recognition",
+      "difficulty": "Warm-up",
+      "statement": "This sequence adds consecutive even numbers: 3, 5, 9, 15, 23. What comes next?",
+      "hint": "Look at the differences between neighboring terms.",
+      "answer": "33",
+      "explanation": "The differences are 2, 4, 6 and 8. The next difference is 10, so 23 + 10 = 33.",
+      "options": [],
+      "published": true
+    },
+    {
+      "title": "The handshake circle",
+      "category": "Mathematical puzzles",
+      "difficulty": "Explore",
+      "statement": "Five students each shake hands with every other student exactly once. How many handshakes happen?",
+      "hint": "Counting four handshakes per student counts each pair twice.",
+      "answer": "10",
+      "explanation": "There are 5 \u00d7 4 = 20 student-to-student counts. Each handshake is counted twice, so 20 \u00f7 2 = 10.",
+      "options": [],
+      "published": true
+    },
+    {
+      "title": "The shortest route",
+      "category": "Computational thinking",
+      "difficulty": "Explore",
+      "statement": "A robot travels from the bottom-left to the top-right corner of a grid. It must move exactly two steps right and two steps up, in any order. How many different shortest routes are there?",
+      "hint": "List the possible positions of the two right steps in four moves.",
+      "answer": "6",
+      "explanation": "The routes are RRUU, RURU, RUUR, URRU, URUR and UURR. Choosing two of four positions for R gives six possibilities.",
+      "options": [],
+      "published": true
+    },
+    {
+      "title": "Think like a loop",
+      "category": "Beginner programming",
+      "difficulty": "Warm-up",
+      "statement": "Start with total = 0. For each number in [2, 4, 6], add that number to total. What is total at the end?",
+      "hint": "Trace the value after each addition.",
+      "answer": "12",
+      "explanation": "The running totals are 2, then 6, then 12. A loop repeats the same action for each item in a list.",
+      "options": [],
+      "published": true
+    },
+    {
+      "title": "One statement is true",
+      "category": "Logical reasoning",
+      "difficulty": "Explore",
+      "statement": "A token is in box A, B or C. A says \u201cThe token is in B.\u201d B says \u201cThe token is not in B.\u201d C says \u201cThe token is not in A.\u201d Exactly one statement is true. Where is the token?",
+      "hint": "A and B make opposite statements. One of those must be true.",
+      "answer": "A",
+      "explanation": "A and B are opposites, so exactly one is true. For only one statement in total to be true, C must be false. The token is therefore in A.",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "published": true
+    }
+  ]
+}

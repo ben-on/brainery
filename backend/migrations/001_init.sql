@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS admins(id bigserial PRIMARY KEY,email text UNIQUE NOT NULL,password_hash text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS admin_sessions(token_hash text PRIMARY KEY,admin_id bigint NOT NULL REFERENCES admins(id) ON DELETE CASCADE,csrf text NOT NULL,expires_at timestamptz NOT NULL);
+CREATE TABLE IF NOT EXISTS applications(id bigserial PRIMARY KEY,parent_name text NOT NULL,email text NOT NULL,phone text NOT NULL,grade int NOT NULL CHECK(grade BETWEEN 7 AND 12),track text NOT NULL CHECK(track IN ('Junior','Senior')),experience text NOT NULL DEFAULT '',comments text NOT NULL DEFAULT '',consent boolean NOT NULL CHECK(consent),status text NOT NULL DEFAULT 'New' CHECK(status IN ('New','Under Review','Contacted','Accepted','Waitlisted','Rejected')),submission_key text UNIQUE NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS applications_filter ON applications(grade,status,created_at DESC);
+CREATE TABLE IF NOT EXISTS contact_messages(id bigserial PRIMARY KEY,name text NOT NULL,email text NOT NULL,subject text NOT NULL,message text NOT NULL,resolved boolean NOT NULL DEFAULT false,submission_key text UNIQUE NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS challenges(id bigserial PRIMARY KEY,title text NOT NULL,category text NOT NULL,difficulty text NOT NULL,statement text NOT NULL,hint text NOT NULL,answer text NOT NULL,explanation text NOT NULL,published boolean NOT NULL DEFAULT true,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS challenge_options(id bigserial PRIMARY KEY,challenge_id bigint NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,label text NOT NULL,position int NOT NULL,UNIQUE(challenge_id,position));
+CREATE TABLE IF NOT EXISTS programs(id int PRIMARY KEY,title text NOT NULL,description text NOT NULL);
+CREATE TABLE IF NOT EXISTS curriculum_modules(id int PRIMARY KEY,title text NOT NULL,objective text NOT NULL,skills text NOT NULL,exercise text NOT NULL,outcome text NOT NULL);
+CREATE TABLE IF NOT EXISTS curriculum_topics(id bigserial PRIMARY KEY,module_id int NOT NULL REFERENCES curriculum_modules(id),title text NOT NULL,position int NOT NULL,UNIQUE(module_id,position));
+CREATE TABLE IF NOT EXISTS site_settings(key text PRIMARY KEY,value text NOT NULL);
