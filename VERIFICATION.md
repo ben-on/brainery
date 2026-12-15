@@ -1,19 +1,29 @@
-# Local verification — 25 November 2026
+# Frontend-only conversion — 3 December 2026
 
-Completed on Windows with Docker Desktop, Go 1.27.4 and Node 22 in Docker.
+The site is a static React application. Public curriculum, program information and all six published practice challenges were migrated to local JSON content. The shared teal-and-ink styling and supplied logo were preserved.
 
-* Go unit tests passed for validation, challenge checking, allowed statuses, rate limits and origin checks.
-* PostgreSQL integration tests passed for application/contact persistence, duplicate submission keys, administrator authentication/authorization/logout, CSRF enforcement, application status changes, challenge creation and answer privacy.
-* All seven React interaction tests passed with the final upgraded dependencies.
-* TypeScript and the Vite production build passed. Both Docker images built successfully and all three Compose services started.
-* Browser QA covered the interactive hero, challenge navigation and server-side answer checking, an actual enrollment submission, an actual contact submission, mobile navigation and expandable curriculum modules.
-* Responsive layouts were visually inspected at 1440px and 390px widths. The mobile curriculum had no horizontal overflow.
-* PostgreSQL confirmed that the browser-created enrollment and inquiry persisted. Existing-administrator API checks confirmed login, access to the browser-created application, a persisted status update and logout.
-* Public challenge retrieval returned six challenges without answer fields. Curriculum retrieval returned all six modules. Health and SPA deep-link requests succeeded through Nginx.
-* The updated npm dependency audit reported zero vulnerabilities. Go’s govulncheck reported no vulnerabilities.
+Validation covers:
 
-The administrator dashboard is connected and covered by API/integration tests. An additional browser admin-login check was not completed: automatic approval review rejected creating a separate temporary privileged QA account. Existing administrator API checks were used instead. No additional QA administrator was created.
+* Production TypeScript/Vite compilation.
+* Ten interaction tests: navigation without admin access, six curriculum modules without network calls, six verified challenge answers, short-answer and multiple-choice feedback, hints, next actions, category filtering, external application/inquiry links, missing configuration, configuration retry and unsafe URL rejection.
+* The npm installation audit reported zero vulnerabilities.
+* The frontend runs independently through the single-service Docker Compose configuration; no API proxy, Go process or PostgreSQL container is needed.
 
-Two clearly named synthetic browser test records remain in the local database (`Browser Test Parent` and `Browser QA Parent`, both using `browser-test@example.test`). They contain no real student data. The test application was moved to Under Review during verification.
+Application and inquiry URLs are deliberately empty until Brainery supplies real links. This produces clear availability messages, not placeholder submissions. Runtime settings are in `frontend/public/site-config.json`; no rebuild is needed after changing the deployed configuration file.
 
-The README documents deployment configuration and remaining operational decisions, including retention procedures and trusted-edge rate limiting. This is a working local MVP, not a claim of production legal or operational readiness.
+Previous local database records remain in the existing, unused Docker volume. They are not exported into public frontend assets. Backend source, credentials/configuration and the admin UI were removed from the active project. Git history retains previously committed code.
+
+## Founder profiles and worldwide audience — 15 December 2026
+
+The Who we are page now uses Beniyam Bezabih and Bahailu Belachew’s supplied portraits and professional backgrounds. The academy story explains their teaching experience, motivation for early problem-solving practice, thoughtful technology use, and peer collaboration. Audience messaging across the homepage, purpose, program, curriculum, contact, FAQs and metadata now welcomes young people worldwide.
+
+All 15 frontend tests and production builds passed. Browser QA confirmed both portraits loaded, the correct names and experience appeared, the new story rendered, and international homepage/footer copy was visible. Desktop and 390px mobile layouts were checked; the founder cards and story columns stacked correctly with no horizontal overflow.
+
+## GitHub Pages preparation — 2026-12-15
+
+- Added an automatic build/test/deploy workflow for `main` and manual dispatch.
+- Made router, logo, portraits and runtime configuration work beneath the Pages project path.
+- Builds now create public route entry files, a 404 page and a deployment-aware sitemap directly in `dist/`.
+- All 15 frontend tests and the Node 22 production build passed.
+- A static HTTP preview under `/brainery/` returned 200 for 17 routes/assets and referenced entry assets. Browser checks confirmed both portraits and logos loaded, a direct founder-page refresh rendered correctly, and navigation to Apply loaded the runtime configuration.
+- GitHub Pages creation returned 422: the current Free plan does not support Pages for this private repository. Repository visibility remains private; publishing awaits the owner's choice about visibility or plan.

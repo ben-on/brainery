@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "title": "Logical Reasoning & Computational Thinking",
+    "objective": "Learn to understand a problem before trying to solve it.",
+    "skills": "Decomposition, abstraction and logical deduction",
+    "exercise": "Write instructions for navigating a maze without using code.",
+    "outcome": "Explain a step-by-step solution and identify its constraints.",
+    "topics": [
+      "Introduction to problem solving",
+      "Understanding problems and constraints",
+      "Logical reasoning and deduction",
+      "Mathematical puzzles",
+      "Pattern recognition",
+      "Decomposition",
+      "Abstraction",
+      "Algorithms without code",
+      "Pseudocode and flowcharts"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Programming Fundamentals with Python",
+    "objective": "Turn clear ideas into small, working programs.",
+    "skills": "Variables, control flow, functions and debugging",
+    "exercise": "Build a number-guessing game and explain how the loop ends.",
+    "outcome": "Write and debug a simple Python program independently.",
+    "topics": [
+      "Introduction to programming",
+      "Variables and data types",
+      "Input and output",
+      "Operators and expressions",
+      "Conditional statements",
+      "Loops",
+      "Functions",
+      "Debugging",
+      "Simple programming challenges"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Fundamental Problem-Solving Techniques",
+    "objective": "Explore systematically and learn from edge cases.",
+    "skills": "Brute force, enumeration, simulation and mathematical reasoning",
+    "exercise": "Find all two-digit numbers whose digits add to nine.",
+    "outcome": "Choose a basic strategy and test it against unusual inputs.",
+    "topics": [
+      "Understanding competitive programming problems",
+      "Brute force",
+      "Enumeration",
+      "Simulation",
+      "Case analysis",
+      "Edge cases",
+      "Mathematical reasoning",
+      "Divisibility and remainders",
+      "Digit manipulation",
+      "Basic counting"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Data Structures & Pattern-Based Problem Solving",
+    "objective": "Organize information to make patterns easier to see.",
+    "skills": "Strings, lists, dictionaries and grid reasoning",
+    "exercise": "Count letter frequencies and detect a palindrome.",
+    "outcome": "Select useful data structures for a small problem.",
+    "topics": [
+      "Strings",
+      "Lists and arrays",
+      "Iteration and indexing",
+      "Frequency counting",
+      "Dictionaries",
+      "Palindromes",
+      "Sequence problems",
+      "Two-dimensional grids",
+      "Basic data organization"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Algorithmic Thinking & Competitive Programming",
+    "objective": "Compare solutions and reason about efficiency.",
+    "skills": "Search, sorting, greedy intuition and time complexity",
+    "exercise": "Compare linear search on a small list and a much larger list.",
+    "outcome": "Explain why one approach uses less work than another.",
+    "topics": [
+      "Algorithm efficiency",
+      "Comparing solution approaches",
+      "Introduction to time complexity",
+      "Linear search",
+      "Sorting",
+      "Greedy intuition",
+      "Cumulative calculations",
+      "Recognizing algorithmic patterns",
+      "Competitive programming fundamentals",
+      "Timed problem-solving exercises"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "AI Literacy & Independent Problem Solving",
+    "objective": "Solve independently, collaborate thoughtfully and evaluate AI.",
+    "skills": "Critical AI literacy, explanation and solution review",
+    "exercise": "Find a flaw in an AI-generated solution, then present a correction.",
+    "outcome": "Present and defend a solution, including tests and limitations.",
+    "topics": [
+      "Artificial intelligence fundamentals",
+      "Responsible AI usage",
+      "Evaluating AI-generated answers",
+      "Independent problem solving",
+      "Collaborative challenges",
+      "Explaining algorithms",
+      "Reviewing solutions",
+      "Final competitions",
+      "Student presentations",
+      "Progress evaluation"
+    ]
+  }
+]

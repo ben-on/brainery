@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "hint": "Choose a basket that cannot contain what its label says.",
+    "title": "The mislabeled baskets",
+    "answer": "Mixed",
+    "options": ["Apples", "Oranges", "Mixed"],
+    "category": "Logical reasoning",
+    "published": true,
+    "statement": "Three baskets are labeled Apples, Oranges and Mixed. Every label is wrong. You may draw one fruit from one basket without looking inside. Which labeled basket should you choose to identify all three baskets?",
+    "difficulty": "Stretch",
+    "explanation": "The basket labeled Mixed cannot be mixed. Its one fruit identifies its entire contents. The remaining two baskets can then be identified because both labels are wrong."
+  },
+  {
+    "id": 2,
+    "hint": "Look at the differences between neighboring terms.",
+    "title": "A growing pattern",
+    "answer": "33",
+    "options": [],
+    "category": "Pattern recognition",
+    "published": true,
+    "statement": "This sequence adds consecutive even numbers: 3, 5, 9, 15, 23. What comes next?",
+    "difficulty": "Warm-up",
+    "explanation": "The differences are 2, 4, 6 and 8. The next difference is 10, so 23 + 10 = 33."
+  },
+  {
+    "id": 3,
+    "hint": "Counting four handshakes per student counts each pair twice.",
+    "title": "The handshake circle",
+    "answer": "10",
+    "options": [],
+    "category": "Mathematical puzzles",
+    "published": true,
+    "statement": "Five students each shake hands with every other student exactly once. How many handshakes happen?",
+    "difficulty": "Explore",
+    "explanation": "There are 5 × 4 = 20 student-to-student counts. Each handshake is counted twice, so 20 ÷ 2 = 10."
+  },
+  {
+    "id": 4,
+    "hint": "List the possible positions of the two right steps in four moves.",
+    "title": "The shortest route",
+    "answer": "6",
+    "options": [],
+    "category": "Computational thinking",
+    "published": true,
+    "statement": "A robot travels from the bottom-left to the top-right corner of a grid. It must move exactly two steps right and two steps up, in any order. How many different shortest routes are there?",
+    "difficulty": "Explore",
+    "explanation": "The routes are RRUU, RURU, RUUR, URRU, URUR and UURR. Choosing two of four positions for R gives six possibilities."
+  },
+  {
+    "id": 5,
+    "hint": "Trace the value after each addition.",
+    "title": "Think like a loop",
+    "answer": "12",
+    "options": [],
+    "category": "Beginner programming",
+    "published": true,
+    "statement": "Start with total = 0. For each number in [2, 4, 6], add that number to total. What is total at the end?",
+    "difficulty": "Warm-up",
+    "explanation": "The running totals are 2, then 6, then 12. A loop repeats the same action for each item in a list."
+  },
+  {
+    "id": 6,
+    "hint": "A and B make opposite statements. One of those must be true.",
+    "title": "One statement is true",
+    "answer": "A",
+    "options": ["A", "B", "C"],
+    "category": "Logical reasoning",
+    "published": true,
+    "statement": "A token is in box A, B or C. A says “The token is in B.” B says “The token is not in B.” C says “The token is not in A.” Exactly one statement is true. Where is the token?",
+    "difficulty": "Explore",
+    "explanation": "A and B are opposites, so exactly one is true. For only one statement in total to be true, C must be false. The token is therefore in A."
+  }
+]

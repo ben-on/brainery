@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Lightbulb, CheckCircle2 } from "lucide-react";
 import type { Challenge } from "../types";
-import { api } from "../services/api";
-import { useMutation } from "@tanstack/react-query";
+import { checkAnswer } from "../services/content";
+
 export default function ChallengePlayer({
   challenge,
   next,
@@ -12,14 +12,10 @@ export default function ChallengePlayer({
 }) {
   const [answer, setAnswer] = useState("");
   const [hint, setHint] = useState(false);
-  const result = useMutation({
-    mutationFn: () =>
-      api<{ correct: boolean; explanation: string }>(
-        `/challenges/${challenge.id}/check`,
-        "POST",
-        { answer },
-      ),
-  });
+  const [result, setResult] = useState<{
+    correct: boolean;
+    explanation: string;
+  } | null>(null);
   return (
     <article className="challenge-player">
       <div className="challenge-top">
@@ -31,7 +27,7 @@ export default function ChallengePlayer({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          result.mutate();
+          if (answer.trim()) setResult(checkAnswer(challenge, answer));
         }}
       >
         {challenge.options?.length ? (
@@ -46,7 +42,7 @@ export default function ChallengePlayer({
                   checked={answer === o}
                   onChange={() => {
                     setAnswer(o);
-                    result.reset();
+                    setResult(null);
                   }}
                 />
                 <span>{String.fromCharCode(65 + i)}</span>
@@ -61,7 +57,7 @@ export default function ChallengePlayer({
               value={answer}
               onChange={(e) => {
                 setAnswer(e.target.value);
-                result.reset();
+                setResult(null);
               }}
               maxLength={500}
               required
@@ -70,11 +66,8 @@ export default function ChallengePlayer({
           </label>
         )}
         <div className="challenge-actions">
-          <button
-            className="button"
-            disabled={!answer.trim() || result.isPending}
-          >
-            {result.isPending ? "Checking…" : "Check answer"}
+          <button className="button" disabled={!answer.trim()}>
+            Check answer
           </button>
           <button
             type="button"
@@ -87,18 +80,13 @@ export default function ChallengePlayer({
         </div>
       </form>
       {hint && <div className="hint">{challenge.hint}</div>}
-      {result.error && (
-        <p role="alert" className="field-error">
-          {result.error.message}
-        </p>
-      )}
-      {result.data && (
+      {result && (
         <div
-          className={"feedback " + (result.data.correct ? "correct" : "")}
+          className={"feedback " + (result.correct ? "correct" : "")}
           role="status"
         >
           <h3>
-            {result.data.correct ? (
+            {result.correct ? (
               <>
                 <CheckCircle2 size={20} />
                 You’ve got it!
@@ -107,7 +95,7 @@ export default function ChallengePlayer({
               "A chance to rethink."
             )}
           </h3>
-          <p>{result.data.explanation}</p>
+          <p>{result.explanation}</p>
           <button className="button secondary" onClick={next}>
             Next challenge
           </button>

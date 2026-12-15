@@ -1,0 +1,22 @@
+{
+  "introduction": "Brainery grew out of our experience teaching advanced algorithms and data structures at A2SV and AddisCoder. Through A2SV’s remote education program, we worked with university students across more than 20 African countries. At AddisCoder, we taught selected high-school students in Ethiopia. Those classrooms shaped a question we wanted to explore: what could young people achieve if they began practicing deep problem solving earlier?",
+  "chapters": [
+    {
+      "title": "Give curiosity a head start.",
+      "text": "The contrast between university and high-school classrooms stood out to us. We saw high-school learners pick up challenging ideas quickly, engage with complex algorithms and puzzles, and grow more willing to explore their own solutions. It showed us the value of introducing this kind of practice early and making it accessible to young people everywhere."
+    },
+    {
+      "title": "Keep thinking in a world of instant answers.",
+      "text": "AI assistants and short-form social media have changed the environment in which young people learn. It is easy to let a tool complete an exercise or to move on before working through a difficult idea. We want learners to use technology thoughtfully while continuing to practice the reasoning, patience and independent effort that a challenging problem calls for."
+    },
+    {
+      "title": "Make room for six months of deliberate practice.",
+      "text": "Our program creates a structured space to solve puzzles, explore mathematical ideas and work through unfamiliar problems. Programming becomes an additional skill and a way to test a solution. The central goal is to understand a problem, develop an approach, check the result and explain why it works."
+    },
+    {
+      "title": "Learn to think together, too.",
+      "text": "A difficult problem can become a shared discovery. When learners discuss ideas with their peers, compare approaches and explain their reasoning, they also practice collaboration and communication. Brainery brings that spirit to a program designed for curious young people around the globe."
+    }
+  ],
+  "foundersIntroduction": "We are software engineers and educators whose work spans large software projects, advanced algorithms education and training frontier AI models to tackle complex tasks. Our experience teaching at A2SV and AddisCoder, alongside our work as LLM trainers, shaped the way we think about learning: people need opportunities to reason independently, test ideas and explain their decisions."
+}

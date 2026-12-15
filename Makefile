@@ -1,14 +1,11 @@
-.PHONY: up down test frontend backend setup
+.PHONY: up down dev build test
 up:
 	docker compose up --build -d
 down:
 	docker compose down
-test:
-	cd backend && go test ./...
-	cd frontend && npm test && npm run build
-frontend:
+dev:
 	cd frontend && npm run dev
-backend:
-	cd backend && go run ./cmd/api
-setup:
-	cd backend && go run ./cmd/api setup
+build:
+	cd frontend && npm run build
+test:
+	cd frontend && npm test

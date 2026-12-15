@@ -1,23 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
-import {
-  Intro,
-  ButtonLink,
-  CTA,
-  FAQ,
-  ErrorState,
-  Loading,
-} from "../components/ui";
-import { api } from "../services/api";
+import { Intro, ButtonLink, CTA, FAQ } from "../components/ui";
+import { programContent as program } from "../services/content";
+import story from "../content/story.json";
 export default function Public({
   kind,
 }: {
   kind: "about" | "program" | "privacy" | "404";
 }) {
-  const program = useQuery({
-    queryKey: ["program"],
-    queryFn: () => api<{ title: string; description: string }>("/program"),
-    enabled: kind === "program",
-  });
   if (kind === "404")
     return (
       <div className="section-wrap narrow">
@@ -34,37 +22,41 @@ export default function Public({
     return (
       <article className="section-wrap prose narrow">
         <Intro eyebrow="Your information" title="Privacy, in plain language." />
-        <h2>What we collect</h2>
+        <h2>Using this website</h2>
         <p>
-          Enrollment forms collect a parent or guardian’s name, email and phone,
-          the student’s grade and learning track, optional experience and
-          comments, and consent. Contact forms collect your name, email, subject
-          and message. We do not require student contact details or student
-          accounts.
+          This website does not have student accounts, an application database
+          or an administrator login. Brain Gym answers are checked in your
+          browser. They are not submitted to Brainery, and this version does not
+          save progress or use advertising trackers.
         </p>
-        <h2>Why we use it</h2>
+        <h2>Application and inquiry forms</h2>
         <p>
-          Brainery uses this information to review interest, respond to
-          questions, discuss program fit and communicate enrollment next steps.
-          Please avoid sharing sensitive student details in free-text fields.
+          When available, application and inquiry links open an external form,
+          such as Google Forms. Your information is collected by that form
+          provider when you use the form, rather than submitted through this
+          website. Review the form’s privacy and consent information before
+          submitting.
         </p>
-        <h2>Storage and access</h2>
+        <h2>Information you share</h2>
         <p>
-          Submissions are stored in Brainery’s application database and are
-          accessible to authorized administrators. Administrator sign-in uses an
-          essential session cookie. The MVP does not use advertising trackers.
+          Learners can apply for themselves. When applying for a child, use
+          parent or guardian contact details. Forms may ask about your contact
+          details, learning background and program interest. Avoid sharing
+          sensitive personal information. Brainery uses submitted information to
+          respond to inquiries and discuss enrollment next steps.
         </p>
-        <h2>Your choices</h2>
+        <h2>Contact and choices</h2>
         <p>
-          Use the contact form to request access, correction or deletion, or to
-          withdraw communication consent. Include the parent or guardian email
-          used for the application so the team can verify the request.
+          Use the available contact options to ask about access, correction,
+          deletion or communication preferences. Brainery should confirm its
+          form settings and retention practices before collecting real
+          applications.
         </p>
+        <h2>Other services</h2>
         <p>
-          Retention periods and operational privacy procedures should be
-          confirmed by Brainery before public launch. This page explains the
-          current application behavior and does not claim certified legal
-          compliance.
+          Your hosting provider and external form provider may process
+          information under their own policies. The website also requests fonts
+          from Google Fonts when available.
         </p>
         <ButtonLink to="/contact" secondary>
           Contact Brainery
@@ -79,9 +71,9 @@ export default function Public({
             eyebrow="The Brainery idea"
             title="Teach a skill. Open a possibility. Build a thinker."
           >
-            We’re an educational company based in Ethiopia, helping young people
-            develop the confidence to approach problems they haven’t seen
-            before.
+            We’re a brain-training academy designed for young people around the
+            world. We help curious learners build the confidence to approach
+            problems they haven’t seen before.
           </Intro>
           <div className="editorial-grid">
             <h2>
@@ -90,12 +82,7 @@ export default function Public({
               <em>Knowing how to use it matters too.</em>
             </h2>
             <div>
-              <p>
-                A student can remember a formula and still feel lost when a
-                problem changes. Brainery focuses on the thinking between the
-                question and the answer: understanding constraints, finding
-                patterns, testing ideas and explaining a solution.
-              </p>
+              <p>{story.introduction}</p>
               <p>
                 Our mission is to develop independent thinkers through
                 structured training in logic, mathematical reasoning,
@@ -134,12 +121,14 @@ export default function Public({
             </div>
           </div>
           <div className="soft-panel">
-            <h2>Rooted in Ethiopia. Thinking beyond borders.</h2>
+            <h2>Built for curious minds around the globe.</h2>
             <p>
-              Our long-term vision is a globally recognized educational
-              organization that helps young people become resourceful, creative
-              problem solvers. We start with grades 7–12 and build habits that
-              can transfer across subjects and future careers.
+              Our experience began in classrooms across Africa; our purpose
+              reaches beyond borders. Brainery welcomes young learners
+              everywhere, regardless of age or educational stage. We help them
+              practice reasoning, creativity, communication and
+              collaboration—habits to bring into their studies, projects and
+              future careers.
             </p>
           </div>
           <CTA />
@@ -153,21 +142,15 @@ export default function Public({
           eyebrow="The Brainery program"
           title="Six months. A new way to approach a problem."
         >
-          A structured journey for beginners in grades 7–12. Build your
-          reasoning, learn Python and discover the satisfaction of figuring
-          something out.
+          A shared journey for curious young learners worldwide, including those
+          preparing for college and college freshers. Build your reasoning,
+          learn Python and discover the satisfaction of figuring something out.
         </Intro>
-        {program.isLoading ? (
-          <Loading />
-        ) : program.isError ? (
-          <ErrorState error={program.error} retry={() => program.refetch()} />
-        ) : (
-          <div className="program-banner">
-            <span>THE FLAGSHIP PROGRAM</span>
-            <h2>{program.data?.title}</h2>
-            <p>{program.data?.description}</p>
-          </div>
-        )}
+        <div className="program-banner">
+          <span>THE FLAGSHIP PROGRAM</span>
+          <h2>{program.title}</h2>
+          <p>{program.description}</p>
+        </div>
         <div className="editorial-grid">
           <h2>Curiosity is the prerequisite.</h2>
           <div>
@@ -184,23 +167,23 @@ export default function Public({
             </p>
           </div>
         </div>
-        <div className="track-grid">
+        <div className="program-principles">
           <article>
-            <span className="eyebrow">Junior · Grades 7–9</span>
-            <h2>Build the foundation.</h2>
+            <span className="eyebrow">A shared foundation</span>
+            <h2>One journey. Many starting points.</h2>
             <p>
-              Guided logical reasoning, mathematical puzzles and introductory
-              Python. Smaller steps and concrete examples help students become
-              confident explaining their work.
+              Everyone explores the same foundations in logic, mathematical
+              reasoning, Python and problem solving. Your age or grade does not
+              determine whether you can join.
             </p>
           </article>
           <article>
-            <span className="eyebrow">Senior · Grades 10–12</span>
-            <h2>Go a little deeper.</h2>
+            <span className="eyebrow">Skills for what comes next</span>
+            <h2>Bring your curiosity.</h2>
             <p>
-              The same foundational curriculum with harder problems, greater
-              algorithmic depth and more independent reasoning. Compare
-              solutions and defend tradeoffs.
+              School students, learners preparing to enter college and college
+              freshers are all welcome. Practice understanding problems, testing
+              ideas and explaining your reasoning.
             </p>
           </article>
         </div>

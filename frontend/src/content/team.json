@@ -1,0 +1,29 @@
+[
+  {
+    "id": "founder-one",
+    "name": "Beniyam Bezabih",
+    "role": "Co-founder & Founding Engineer",
+    "image": "/Beniyam_bezabih_Picture.jpg",
+    "imagePosition": "50% 26%",
+    "summary": "Software engineer with experience contributing to and leading large software projects. Beniyam combines advanced algorithms teaching with experience training large language models to solve complex tasks.",
+    "highlights": [
+      "More than two years teaching advanced algorithm design and data structures through A2SV’s remote education program, reaching university students in 20+ African countries.",
+      "AddisCoder staff member, 2024.",
+      "Former LLM trainer at Turing."
+    ]
+  },
+  {
+    "id": "founder-two",
+    "name": "Bahailu Belachew",
+    "role": "Co-founder & Founding Engineer",
+    "image": "/Bahailu_Belachew_Picture.jpg",
+    "imagePosition": "50% 0%",
+    "summary": "Software engineer with experience contributing to large software projects. Bahailu brings together algorithms education and hands-on experience teaching large language models to carry out complex tasks.",
+    "highlights": [
+      "More than one year teaching advanced algorithm design and data structures through A2SV’s remote education program, reaching university students in 20+ African countries.",
+      "AddisCoder staff member, 2026.",
+      "Former LLM trainer at Turing, micro1 and Reveloo."
+    ]
+  }
+]
+

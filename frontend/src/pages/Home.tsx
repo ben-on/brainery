@@ -40,7 +40,7 @@ export default function Home() {
         <div className="hero-copy">
           <span className="eyebrow pill">
             <span />
-            Big possibilities. Curious minds.
+            For curious minds, everywhere.
           </span>
           <h1>
             Great minds
@@ -55,8 +55,8 @@ export default function Home() {
             Learning to think changes everything.
           </p>
           <p className="hero-description">
-            We help young minds build the confidence to think critically, solve
-            complex problems, and turn ideas into solutions.
+            We help young people around the world build the confidence to think
+            critically, solve complex problems and turn ideas into solutions.
           </p>
           <div className="button-row">
             <ButtonLink to="/program">Explore our program</ButtonLink>
@@ -66,7 +66,7 @@ export default function Home() {
           </div>
           <div className="hero-meta">
             <span>
-              <Check size={15} /> Grades 7–12
+              <Check size={15} /> All ages welcome
             </span>
             <span>
               <Check size={15} /> No coding experience needed
@@ -95,15 +95,17 @@ export default function Home() {
         </div>
         <div className="why-copy">
           <p>
-            What happens when a student meets a problem they’ve never seen
-            before?
+            Our founders have taught algorithms to university students across
+            more than 20 African countries and to high-school students at
+            AddisCoder. Those classrooms showed us the possibilities that open
+            when young people practice thinking deeply.
           </p>
           <p>
-            At Brainery, that’s where the learning begins. We create space for
-            students to ask questions, experiment, make mistakes and discover
-            their own way forward.
+            Now we’re bringing that purpose to curious learners everywhere. In a
+            world of instant answers and rapid scrolling, Brainery makes room
+            for focused practice, independent reasoning and learning with peers.
           </p>
-          <Link className="text-link" to="/about">
+          <Link className="text-link" to="/who-we-are">
             Get to know Brainery
           </Link>
         </div>
@@ -257,23 +259,26 @@ export default function Home() {
           <span className="eyebrow">A place for curious minds</span>
           <h2>Start where you are.</h2>
           <p>
-            Beginners are welcome. What matters is a willingness to explore.
+            Young learners around the globe are welcome at any age or stage,
+            including college-bound learners and college freshers. Curiosity is
+            the starting point.
           </p>
         </div>
         <article>
-          <span>GRADES 7–9</span>
-          <h3>The Junior group</h3>
+          <span>BUILD YOUR FOUNDATION</span>
+          <h3>Start with curiosity.</h3>
           <p>
-            Build a foundation in logic, mathematical reasoning and introductory
-            programming, one discovery at a time.
+            No programming experience is needed. Explore logic, mathematical
+            reasoning and programming through a shared learning journey.
           </p>
         </article>
         <article>
-          <span>GRADES 10–12</span>
-          <h3>The Senior group</h3>
+          <span>PREPARE FOR WHAT’S NEXT</span>
+          <h3>Think beyond the classroom.</h3>
           <p>
-            The same foundations, with deeper algorithms, more demanding
-            challenges and greater independence.
+            Whether you are still in school, preparing for college or in your
+            first year, practice approaching unfamiliar problems with
+            confidence.
           </p>
         </article>
       </section>
@@ -288,15 +293,15 @@ export default function Home() {
           {[
             [
               "Share your interest",
-              "A parent or guardian completes the short application.",
+              "Share your interest using the short application.",
             ],
             [
               "Connect with our team",
-              "We review your submission and contact your parent or guardian.",
+              "We review your submission and get in touch about the program.",
             ],
             [
               "Find your next step",
-              "Discuss track fit, cohort availability and practical details.",
+              "Discuss learning goals, cohort availability and practical details.",
             ],
           ].map(([t, d], i) => (
             <div key={t}>

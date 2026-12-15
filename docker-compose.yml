@@ -1,47 +1,7 @@
 services:
-  db:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: brainery
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: brainery
-    ports:
-      - "127.0.0.1:5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U brainery -d brainery"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
-  api:
-    build: ./backend
-    environment:
-      DATABASE_URL: postgresql://brainery:${POSTGRES_PASSWORD}@db:5432/brainery?sslmode=disable
-      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:5173}
-      COOKIE_SECURE: ${COOKIE_SECURE:-false}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
-      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
-      CONTACT_PHONE: ${CONTACT_PHONE:-}
-      CONTACT_LOCATION: ${CONTACT_LOCATION:-}
-    ports:
-      - "127.0.0.1:8080:8080"
-    depends_on:
-      db:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/api/v1/health"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
   frontend:
     build: ./frontend
     ports:
       - "127.0.0.1:5173:80"
-    depends_on:
-      api:
-        condition: service_healthy
-volumes:
-  postgres_data:
-
+    volumes:
+      - ./frontend/public/site-config.json:/usr/share/nginx/html/site-config.json:ro

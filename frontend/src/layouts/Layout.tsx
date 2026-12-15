@@ -4,33 +4,36 @@ import { Menu, X } from "lucide-react";
 import { Logo, ButtonLink } from "../components/ui";
 export default function Layout() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = location.pathname.replace(/\/+$/, "") || "/";
   useEffect(() => {
     setOpen(false);
     window.scrollTo(0, 0);
     const titles: Record<string, string> = {
       "/": "Great minds are built.",
       "/about": "Our purpose",
+      "/who-we-are": "Who we are",
       "/program": "Our program",
       "/curriculum": "The learning journey",
       "/brain-gym": "Brain Gym",
       "/apply": "Apply",
       "/contact": "Contact",
       "/privacy": "Privacy",
-      "/admin": "Administration",
     };
     document.title = `${titles[pathname] || "Page not found"} | Brainery`;
     const descriptions: Record<string, string> = {
       "/about":
-        "Why Brainery combines logic, mathematics and programming to build independent thinkers in Ethiopia.",
+        "Why Brainery combines logic, mathematics and programming to help young people around the world become independent thinkers.",
+      "/who-we-are":
+        "Meet Beniyam Bezabih and Bahailu Belachew, the software engineers and educators behind Brainery’s global brain-training academy.",
       "/program":
-        "Explore a six-month problem-solving program for beginners in grades 7–12, with Junior and Senior difficulty tracks.",
+        "Explore a shared six-month problem-solving program for young learners worldwide, including college-bound learners and college freshers.",
       "/curriculum":
         "Explore six months of logic, Python, data structures, algorithms and responsible AI literacy.",
       "/brain-gym":
         "Try original puzzles in logic, mathematics, patterns and computational thinking. No account needed.",
       "/apply":
-        "Parents and guardians can submit enrollment interest and discuss program fit and cohort availability with Brainery.",
+        "Learners can submit enrollment interest for themselves or their child and discuss program fit and cohort availability with Brainery.",
       "/contact":
         "Ask Brainery about the program, school inquiries and learning opportunities.",
       "/privacy":
@@ -41,7 +44,7 @@ export default function Layout() {
       ?.setAttribute(
         "content",
         descriptions[pathname] ||
-          "Brainery helps students in grades 7–12 become independent thinkers through logic, mathematics and programming.",
+          "Brainery helps young people worldwide become independent thinkers through logic, mathematics and programming.",
       );
   }, [pathname]);
   return (
@@ -62,7 +65,7 @@ export default function Layout() {
           </button>
           <nav className={open ? "open" : ""} aria-label="Main navigation">
             {[
-              ["/about", "About"],
+              ["/who-we-are", "Who we are"],
               ["/program", "Our program"],
               ["/curriculum", "Curriculum"],
               ["/brain-gym", "Brain Gym"],
@@ -87,11 +90,12 @@ export default function Layout() {
               <br />
               Opening possibilities.
             </p>
-            <small>Made for curious minds in Ethiopia.</small>
+            <small>Made for curious minds, everywhere.</small>
           </div>
           <div>
             <span>Discover</span>
-            <Link to="/about">About Brainery</Link>
+            <Link to="/who-we-are">Who we are</Link>
+            <Link to="/about">Our purpose</Link>
             <Link to="/program">Our program</Link>
             <Link to="/curriculum">Curriculum</Link>
           </div>
@@ -112,7 +116,6 @@ export default function Layout() {
           <span>© {new Date().getFullYear()} Brainery</span>
           <div>
             <Link to="/privacy">Privacy</Link>
-            <Link to="/admin">Admin</Link>
           </div>
         </div>
       </footer>

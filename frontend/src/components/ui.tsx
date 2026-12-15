@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
-import { Brain, ChevronDown, LoaderCircle } from "lucide-react";
+import { ChevronDown, LoaderCircle } from "lucide-react";
 import type { ReactNode } from "react";
+import { publicAsset } from "../config/assets";
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="Brainery home">
-      <span className="logo-symbol">
-        <Brain size={29} />
-        <i />
-        <b>›</b>
-      </span>
-      <span>
-        brainery<span className="logo-dot">.</span>
-      </span>
+      <img
+        className="logo-image"
+        src={publicAsset("brainery-logo.svg")}
+        alt="Brainery"
+        width="1120"
+        height="335"
+      />
     </Link>
   );
 }
@@ -74,12 +74,16 @@ export function ErrorState({
 }
 export const faqs = [
   [
-    "Does my child need coding experience?",
-    "No. Both tracks begin with reasoning and problem-solving foundations. Curiosity and a willingness to try are the starting point.",
+    "Can I join from another country?",
+    "Yes. Brainery’s program is designed for young people around the globe. Share your interest through the application form to discuss learning goals, cohort availability and practical details with the team.",
   ],
   [
-    "How are the two tracks different?",
-    "Grades 7–9 join the Junior group. Grades 10–12 join the Senior group. They share the same curriculum, with different problem difficulty, algorithmic depth and expectations for independent work.",
+    "Do I need coding experience?",
+    "No. We begin with reasoning and problem-solving foundations. Curiosity and a willingness to try are the starting point.",
+  ],
+  [
+    "Who can join Brainery?",
+    "Brainery welcomes curious young learners worldwide regardless of age or grade, including school students, learners preparing to join college, and college freshers. Everyone follows a shared curriculum.",
   ],
   [
     "Is this only a programming course?",
